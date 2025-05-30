@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"os"
+	"strconv"
+	"strings"
 )
 
 func main() {
@@ -16,12 +18,27 @@ func readFile() {
 	}
 
 	filename := os.Args[1]
-	data, err := os.ReadFile(filename)
+	file, err := os.ReadFile(filename)
 	if err != nil {
 		fmt.Println("Erreur ", err)
 		return
 	}
 
-	fmt.Println("Contenu du fichier: \n", string(data))
+	values := strings.Split(string(file), "\n")
+	var operators []float64
+	for _, value := range values {
+		value = strings.TrimSpace(strings.ReplaceAll(value, ",", "."))
+		if value == "" {
+			continue
+		}
+		operator, err := strconv.ParseFloat(value, 64)
+		if err != nil {
+			fmt.Printf("Valeur Invalide : %q \n", value)
+			continue
+		}
+		operators = append(operators, operator)
+	}
+
+	fmt.Println("parse int slice :", operators)
 
 }

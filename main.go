@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"sort"
 	"strconv"
 	"strings"
 )
@@ -46,6 +47,10 @@ func readFile() {
 
 	averageTotal := average(operators)
 	fmt.Println("Average", averageTotal)
+	medianTotal := median(operators)
+	fmt.Println("Median", medianTotal)
+	varianceTotal := variance(operators)
+	fmt.Println("Variance", varianceTotal)
 
 }
 
@@ -64,5 +69,43 @@ func average(slice []float64) float64 {
 	}
 	average := sum / float64(numberOfOperators(slice))
 	return average
+
+}
+
+func median(slice []float64) float64 {
+	if len(slice) == 0 {
+		fmt.Println("Erreur data.txt est vide")
+	}
+	copySlice := make([]float64, len(slice))
+	copy(copySlice, slice)
+	sort.Float64s(copySlice)
+
+	n := len(copySlice)
+	if n%2 == 1 {
+		return copySlice[n/2]
+	} else {
+		return (copySlice[n/2-1] + copySlice[n/2]) / 2
+	}
+
+}
+
+func variance(slice []float64) float64 {
+	if len(slice) == 0 {
+		fmt.Println("Erreur Data.txt est vide")
+	}
+
+	mean := average(slice)
+	var sum float64 = 0
+
+	for _, value := range slice {
+		diff := value - mean
+		sum += diff * diff
+	}
+
+	return sum / float64(len(slice))
+
+}
+
+func standardDeviation(slice []float64) float64 {
 
 }

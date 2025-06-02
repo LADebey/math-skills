@@ -41,4 +41,28 @@ func readFile() {
 
 	fmt.Println("parse int slice :", operators)
 
+	count := numberOfOperators(operators)
+	fmt.Println("Number of valid values", count)
+
+	averageTotal := average(operators)
+	fmt.Println("Average", averageTotal)
+
+}
+
+func numberOfOperators(slice []float64) int {
+	return len(slice)
+}
+func average(slice []float64) float64 {
+	var sum float64 = 0
+
+	if len(slice) == 0 {
+		fmt.Println("Erreur data .txt est  vide")
+	}
+
+	for _, value := range slice {
+		sum += value
+	}
+	average := sum / float64(numberOfOperators(slice))
+	return average
+
 }
